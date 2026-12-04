@@ -1,12 +1,25 @@
-# CuraNest Python Demo
+# CuraNest Python Website Demo
 
-A Python-first wellness website demo. The UI is authored in Python with NiceGUI; Django stores consultation enquiries and provides admin; FastAPI exposes a separate general-information FAQ endpoint.
+A Python-first recreation of the public CuraNest Holistic Health Hub website, using NiceGUI for the browser UI and Django for enquiry storage/admin.
+
+- **Reference website:** https://curanestwellness.com/
+- **Source repository:** https://github.com/nayeemsurkhi1/curanest-python-demo
+- **UI entry point:** `demo_app.py`
+- **Backend:** Django + SQLite for demo enquiries; a FastAPI route accepts the enquiry form.
+
+## What is implemented
+
+The Python-authored page includes the reference site's main information architecture: announcement bar, sticky navigation, hero, enquiry form, founder/about section, ₹499 consultation section, all 12 service cards, conditions grid, trust/benefits section, result highlights, seven client-story cards, videos, FAQ, eight blog-topic cards, contact details, footer and WhatsApp action.
+
+The UI styling is authored in the Python entry point and rendered by NiceGUI in the browser. This is not a pixel-certified copy: exact visual parity still requires a browser screenshot comparison at desktop and mobile widths and adjustment against the live reference. Existing CuraNest image assets are referenced from the live site.
+
+The reference site includes health outcome and testimonial claims. The demo labels outcomes as website-reported and advises verification; do not treat these as independently validated medical evidence or use them as guarantees.
 
 ## Run locally (Windows)
 
 ```powershell
-py -3.11 -m venv .venv
-.venv\\Scripts\\activate
+py -3.12 -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
 python manage.py migrate
 python demo_app.py
@@ -14,60 +27,37 @@ python demo_app.py
 
 Open http://127.0.0.1:8080.
 
-## Run locally (macOS/Linux)
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python manage.py migrate
-python demo_app.py
-```
-
 ## Django admin
 
-Create an admin user:
-
-```bash
+```powershell
 python manage.py createsuperuser
+python manage.py runserver 8000
 ```
 
-Run `python manage.py runserver 8000` in a second terminal, then open http://127.0.0.1:8000/admin/. The NiceGUI website runs separately on port 8080.
-
-## FastAPI FAQ service
-
-In a second terminal:
-
-```bash
-uvicorn ai_service.main:app --app-dir . --host 0.0.0.0 --port 8001
-```
-
-Open http://127.0.0.1:8001/docs. Health endpoint: `/health`. FAQ endpoint: `POST /assistant/ask`.
-
-## Docker
-
-```bash
-docker build -t curanest-python-demo .
-docker run --rm -p 8080:8080 -v curanest-data:/data curanest-python-demo
-```
+Open http://127.0.0.1:8000/admin/ in a second terminal while the NiceGUI site runs on port 8080.
 
 ## Deploy publicly on Render
 
 A Render Blueprint is included in `render.yaml`.
 
-1. Sign in to [Render](https://dashboard.render.com/).
-2. Connect your GitHub account and authorize access to `nayeemsurkhi1/curanest-python-demo`.
-3. In Render, choose **New → Blueprint**.
+1. Sign in to https://dashboard.render.com/.
+2. Connect GitHub and authorize access to `nayeemsurkhi1/curanest-python-demo`.
+3. Choose **New → Blueprint**.
 4. Select this repository and the `main` branch.
-5. Review the service named `curanest-python-demo`, then click **Apply**.
-6. Wait for the Docker build and deploy to finish. Render will show the public `https://curanest-python-demo.onrender.com` URL (or a generated service URL if that name is unavailable).
+5. Review the `curanest-python-demo` web service and select **Apply**.
+6. Wait for the Docker build and deploy. Render will display the actual public URL.
 
-The included Blueprint uses Render's free web-service plan for a demo. Free services sleep after 15 minutes without traffic and can take about a minute to wake. Their filesystem is ephemeral, so SQLite demo enquiries can be lost on restart, redeploy or sleep. Do not use this configuration for real client/patient data or production. For persistent data, connect a durable managed database and use an appropriate paid production setup.
+**Deployment is not yet confirmed.** The expected `https://curanest-python-demo.onrender.com` address has not been verified and must not be treated as live until Render creates the service and reports a successful deploy.
 
-GitHub Pages cannot execute Python. If you want to keep the GitHub Pages `/demo` address, it can link or redirect to the Render URL, but the Python process itself must run on Render.
+The Blueprint targets Render's free web-service plan. Free services sleep after inactivity and their filesystem is ephemeral. SQLite demo enquiries can be lost after a restart or redeploy. Do not store real patient information. For persistent use, configure a managed database, backups, authentication, authorization, secret management, retention/consent controls, monitoring and an appropriate production hosting plan.
 
-## Demo safety
+GitHub Pages cannot run Python. The Python app needs a Python-capable host such as Render.
 
-This is a starter demo, not a production healthcare platform. Do not enter real patient records or sensitive health information. Before public production use, configure HTTPS, authentication, authorization, secret management, a managed database, backups, retention/consent controls, automated tests and monitoring. The FAQ assistant must not diagnose, interpret medical records or recommend treatment.
+## Automated checks
 
-The interface is written in Python. Web browsers still render web interfaces using browser technologies internally; NiceGUI removes the need to hand-author a separate HTML/CSS/JavaScript frontend.
+GitHub Actions workflow `.github/workflows/ci.yml` installs dependencies, compiles Python files, runs `manage.py check` and applies migrations on pushes and pull requests to `main`.
+
+## Safety and privacy
+
+This is a demo, not a production healthcare platform. Do not enter real patient records, medical documents, or sensitive health information. The website content is general information and is not a substitute for diagnosis or treatment by a qualified medical professional. Do not stop or change prescribed treatment based on this demo.
+
