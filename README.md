@@ -51,9 +51,20 @@ docker build -t curanest-python-demo .
 docker run --rm -p 8080:8080 -v curanest-data:/data curanest-python-demo
 ```
 
-## Public hosting
+## Deploy publicly on Render
 
-GitHub Pages cannot execute Python. To publish this live NiceGUI/Django application, deploy the Docker container to a Python-capable service such as Azure Container Apps, then share that service URL. A GitHub Pages path can link to the deployed service, but cannot itself host the Python process.
+A Render Blueprint is included in `render.yaml`.
+
+1. Sign in to [Render](https://dashboard.render.com/).
+2. Connect your GitHub account and authorize access to `nayeemsurkhi1/curanest-python-demo`.
+3. In Render, choose **New → Blueprint**.
+4. Select this repository and the `main` branch.
+5. Review the service named `curanest-python-demo`, then click **Apply**.
+6. Wait for the Docker build and deploy to finish. Render will show the public `https://curanest-python-demo.onrender.com` URL (or a generated service URL if that name is unavailable).
+
+The included Blueprint uses Render's free web-service plan for a demo. Free services sleep after 15 minutes without traffic and can take about a minute to wake. Their filesystem is ephemeral, so SQLite demo enquiries can be lost on restart, redeploy or sleep. Do not use this configuration for real client/patient data or production. For persistent data, connect a durable managed database and use an appropriate paid production setup.
+
+GitHub Pages cannot execute Python. If you want to keep the GitHub Pages `/demo` address, it can link or redirect to the Render URL, but the Python process itself must run on Render.
 
 ## Demo safety
 
