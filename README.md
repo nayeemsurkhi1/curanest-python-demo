@@ -32,7 +32,7 @@ Create an admin user:
 python manage.py createsuperuser
 ```
 
-Open http://127.0.0.1:8080/admin/ after starting the app. The admin route is served by Django's admin application through the same ASGI/WSGI configuration; if you need an independent admin server, run `python manage.py runserver 8000` in another terminal.
+Run `python manage.py runserver 8000` in a second terminal, then open http://127.0.0.1:8000/admin/. The NiceGUI website runs separately on port 8080.
 
 ## FastAPI FAQ service
 
